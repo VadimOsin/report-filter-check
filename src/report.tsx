@@ -69,7 +69,7 @@ class ReportController {
   @Header('Content-Type', 'text/csv; charset=utf-8')
   @Header('Content-Disposition', 'attachment; filename="report.csv"')
   csv(@Query('from') from: string, @Query('to') to: string) {
-    const rows = events.filter(r => r.at.slice(0,10) >= from && r.at.slice(0,10) <= to);
+    const { rows } = report({ from, to });
     return ['id,at,clicks', ...rows.map(r => [r.id, r.at, r.clicks].join(','))].join('\r\n');
   }
 }
